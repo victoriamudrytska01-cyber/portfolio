@@ -52,12 +52,14 @@ function FxButton({
   href,
   onClick,
   ripple = false,
+  arrow = true,
   children,
 }: {
   className: string
   href: string
   onClick?: () => void
   ripple?: boolean
+  arrow?: boolean
   children: ReactNode
 }) {
   const handleMove = (e: PointerEvent<HTMLAnchorElement>) => {
@@ -90,11 +92,13 @@ function FxButton({
     >
       <span className="fx-btn__label">
         {children}
-        <span className="fx-btn__arrow" aria-hidden="true">
-          <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
-          </svg>
-        </span>
+        {arrow && (
+          <span className="fx-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
+            </svg>
+          </span>
+        )}
       </span>
     </a>
   )
@@ -149,7 +153,7 @@ export function Home() {
             <span aria-hidden="true"> / </span>
             <button type="button" className={lang === 'UA' ? 'is-active' : ''} aria-pressed={lang === 'UA'} onClick={() => setLang('UA')}>UA</button>
           </div>
-          <FxButton className="btn-touch" href="#contacts">{t.touch}</FxButton>
+          <FxButton className="btn-touch" href="#contacts" arrow={false}>{t.touch}</FxButton>
         </nav>
         <button
           type="button"
@@ -182,7 +186,7 @@ export function Home() {
           <a className="mobile-menu__link" href="#work" onClick={() => setMenuOpen(false)}>{t.work}</a>
           <a className="mobile-menu__link" href="#about" onClick={() => setMenuOpen(false)}>{t.about}</a>
           <div className="mobile-menu__actions">
-            <FxButton className="btn-touch" href="#contacts" onClick={() => setMenuOpen(false)}>{t.touch}</FxButton>
+            <FxButton className="btn-touch" href="#contacts" onClick={() => setMenuOpen(false)} arrow={false}>{t.touch}</FxButton>
             <div className="lang" role="group" aria-label={t.langLabel}>
               <button type="button" className={lang === 'EN' ? 'is-active' : ''} aria-pressed={lang === 'EN'} onClick={() => setLang('EN')}>EN</button>
               <span aria-hidden="true"> / </span>

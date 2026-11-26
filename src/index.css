@@ -399,9 +399,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .fx-btn__arrow svg { display: block; width: var(--arrow-w); height: 12px; }
 .btn-solid { --arrow-w: 22px; --arrow-gap: 8px; }
-.btn-touch { --arrow-w: 20px; --arrow-gap: 6px; }
-/* "Get in touch" is as wide as its content: the arrow lives in the right padding (28px) and takes no space. */
-.btn-touch .fx-btn__arrow { position: absolute; left: 100%; top: 50%; margin-top: -6px; }
 
 /* Click ripple ("View my work") */
 .fx-btn__ripple {
