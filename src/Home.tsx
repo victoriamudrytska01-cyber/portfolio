@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import logo from './assets/logo.png'
 import vm from './assets/vm.png'
 import dot from './assets/dot.svg'
@@ -41,6 +42,63 @@ const content = {
     menuClose: 'Закрити меню',
   },
 } as const
+
+/**
+ * Link-button with a cursor-following light (--mx/--my), an arrow that slides in,
+ * and (optionally) a click ripple. All visuals live in CSS (.fx-btn).
+ */
+function FxButton({
+  className,
+  href,
+  onClick,
+  ripple = false,
+  children,
+}: {
+  className: string
+  href: string
+  onClick?: () => void
+  ripple?: boolean
+  children: ReactNode
+}) {
+  const handleMove = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType === 'touch') return
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    el.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+
+  const handleDown = (e: PointerEvent<HTMLAnchorElement>) => {
+    if (!ripple) return
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    const wave = document.createElement('span')
+    wave.className = 'fx-btn__ripple'
+    wave.style.left = `${e.clientX - r.left}px`
+    wave.style.top = `${e.clientY - r.top}px`
+    el.appendChild(wave)
+    window.setTimeout(() => wave.remove(), 700)
+  }
+
+  return (
+    <a
+      className={`fx-btn ${className}`}
+      href={href}
+      onClick={onClick}
+      onPointerMove={handleMove}
+      onPointerDown={handleDown}
+    >
+      <span className="fx-btn__label">
+        {children}
+        <span className="fx-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M1 6h19M15 1.5 20 6l-5 4.5" />
+          </svg>
+        </span>
+      </span>
+    </a>
+  )
+}
 
 function readStoredLang(): Lang {
   try {
@@ -91,7 +149,7 @@ export function Home() {
             <span aria-hidden="true"> / </span>
             <button type="button" className={lang === 'UA' ? 'is-active' : ''} aria-pressed={lang === 'UA'} onClick={() => setLang('UA')}>UA</button>
           </div>
-          <a className="btn-touch" href="#contacts">{t.touch}</a>
+          <FxButton className="btn-touch" href="#contacts">{t.touch}</FxButton>
         </nav>
         <button
           type="button"
@@ -124,7 +182,7 @@ export function Home() {
           <a className="mobile-menu__link" href="#work" onClick={() => setMenuOpen(false)}>{t.work}</a>
           <a className="mobile-menu__link" href="#about" onClick={() => setMenuOpen(false)}>{t.about}</a>
           <div className="mobile-menu__actions">
-            <a className="btn-touch" href="#contacts" onClick={() => setMenuOpen(false)}>{t.touch}</a>
+            <FxButton className="btn-touch" href="#contacts" onClick={() => setMenuOpen(false)}>{t.touch}</FxButton>
             <div className="lang" role="group" aria-label={t.langLabel}>
               <button type="button" className={lang === 'EN' ? 'is-active' : ''} aria-pressed={lang === 'EN'} onClick={() => setLang('EN')}>EN</button>
               <span aria-hidden="true"> / </span>
@@ -148,7 +206,7 @@ export function Home() {
             </span>
           </h1>
           <p className="hero__lead">{t.lead}</p>
-          <a className="btn-solid" href="#work">{t.cta}</a>
+          <FxButton className="btn-solid" href="#work" ripple>{t.cta}</FxButton>
           <p className="hero__status">
             <img src={dot} alt="" />
             {t.status}
